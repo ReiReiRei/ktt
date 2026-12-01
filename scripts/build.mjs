@@ -55,18 +55,6 @@ const PAGES = {
       { eyebrow: '1-Page Summary', title: 'Short Resume →', desc: 'Compact 1-page version ready for PDF export.', href: './short.html' },
     ],
   },
-  powerx: {
-    md: 'content/resume-powerx.md',
-    out: 'powerx.html',
-    pdf: 'pdf/Dmitry_Lakhvich_CV_PowerX.pdf',
-    eyebrow: 'Tailored CV // PowerX (AI Platform & Inference Infrastructure)',
-    printable: true,
-    showToc: true,
-    switchers: [
-      { eyebrow: 'Overview', title: '← About Me', desc: 'Personal profile, current work, and open-source projects.', href: './index.html' },
-      { eyebrow: 'Complete CV', title: 'Full General Resume →', desc: 'Full curriculum vitae with talks and all 5 publications.', href: './resume.html' },
-    ],
-  },
 };
 
 function escapeHtml(str) {
@@ -424,11 +412,101 @@ function copyDirRecursive(src, dest) {
   }
 }
 
-function build() {
+export function renderPageHtml(rawFile, { page = 'resume', eyebrow = '', pdfHref = '', rawMdHref = '', showToc = false, switchers = [] } = {}) {
+  const template = fs.readFileSync(path.join(SRC_DIR, 'template.html'), 'utf8');
+  const { meta, body } = parseFrontmatter(rawFile);
+  const { html: bodyHtml, headings } = renderMarkdown(body, { stripLeadingH1: true });
+
+  const avatarPath = meta.avatar ? `./${meta.avatar}` : './assets/avatar.jpg';
+
+  const heroLinks = (meta.links || [])
+    .map((link) => {
+      const primaryCls = link.primary ? ' pill-link--primary' : '';
+      return `<a class="pill-link${primaryCls}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} <span class="pill-link__arrow" aria-hidden="true">↗</span></a>`;
+    })
+    .join('\n        ');
+
+  const highlightsSection =
+    meta.highlights && meta.highlights.length > 0
+      ? `<div class="highlights" aria-label="Highlights">
+        ${meta.highlights
+          .map(
+            (h) => `<div class="metric-card">
+          <div class="metric-card__value">${escapeHtml(h.value)}</div>
+          <div class="metric-card__label">${escapeHtml(h.label)}</div>
+        </div>`
+          )
+          .join('\n        ')}
+      </div>`
+      : '';
+
+  const tocSection =
+    showToc && headings.length > 0
+      ? `<nav class="toc" aria-label="Sections">
+      <span class="toc__label">Sections</span>
+      ${headings.map((h) => `<a class="toc__link" href="#${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`).join('\n      ')}
+    </nav>`
+      : '';
+
+  const printButton = pdfHref
+    ? `<a class="btn-chip btn-chip--print" href="./${pdfHref}" download title="Download PDF">PDF ↓</a>`
+    : page === 'short' || page === 'resume'
+      ? `<button class="btn-chip btn-chip--print" id="print-btn" type="button" title="Print or save as PDF">PDF / Print</button>`
+      : '';
+
+  const robotsMeta = meta.robots
+    ? `<meta name="robots" content="${escapeHtml(meta.robots)}">`
+    : '';
+
+  const switcherHtml = switchers
+    .map(
+      (s) => `<a class="switch-card" href="${s.href}">
+        <div class="switch-card__eyebrow">${escapeHtml(s.eyebrow)}</div>
+        <div class="switch-card__title">${escapeHtml(s.title)}</div>
+        <div class="switch-card__desc">${escapeHtml(s.desc)}</div>
+      </a>`
+    )
+    .join('\n      ');
+
+  const pageSwitcher = switcherHtml
+    ? `<section class="page-switcher" aria-label="Related pages">\n      ${switcherHtml}\n    </section>`
+    : '';
+
+  const replacements = {
+    PAGE: escapeHtml(meta.page || page),
+    TITLE: escapeHtml(meta.title || meta.name || 'Dmitry Lakhvich'),
+    DESCRIPTION: escapeHtml(meta.description || meta.headline || ''),
+    ROBOTS_META: robotsMeta,
+    NAME: escapeHtml(meta.name || 'Dmitry Lakhvich'),
+    HANDLE: escapeHtml(meta.handle || '@ktt'),
+    ROLE: escapeHtml(meta.role || ''),
+    HEADLINE: escapeHtml(meta.headline || ''),
+    LOCATION: escapeHtml(meta.location || ''),
+    UPDATED: escapeHtml(meta.updated || ''),
+    AVATAR_URL: avatarPath,
+    PAGE_EYEBROW: escapeHtml(eyebrow),
+    NAV_ABOUT_ACTIVE: page === 'about' ? 'is-active' : '',
+    NAV_SHORT_ACTIVE: page === 'short' ? 'is-active' : '',
+    NAV_RESUME_ACTIVE: page === 'resume' ? 'is-active' : '',
+    RAW_MD_HREF: rawMdHref || '#',
+    PRINT_BUTTON: printButton,
+    HERO_LINKS: heroLinks,
+    HIGHLIGHTS_SECTION: highlightsSection,
+    TOC_SECTION: tocSection,
+    BODY_HTML: bodyHtml,
+    PAGE_SWITCHER: pageSwitcher,
+  };
+
+  let pageHtml = template;
+  for (const [key, value] of Object.entries(replacements)) {
+    pageHtml = pageHtml.replaceAll(`{{${key}}}`, value);
+  }
+  return pageHtml;
+}
+
+export function build() {
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
-
-  const template = fs.readFileSync(path.join(SRC_DIR, 'template.html'), 'utf8');
 
   fs.copyFileSync(path.join(SRC_DIR, 'styles.css'), path.join(OUT_DIR, 'styles.css'));
   fs.copyFileSync(path.join(SRC_DIR, 'app.js'), path.join(OUT_DIR, 'app.js'));
@@ -443,92 +521,14 @@ function build() {
 
   for (const [page, cfg] of Object.entries(PAGES)) {
     const rawFile = fs.readFileSync(path.join(ROOT, cfg.md), 'utf8');
-    const { meta, body } = parseFrontmatter(rawFile);
-    const { html: bodyHtml, headings } = renderMarkdown(body, { stripLeadingH1: true });
-
-    const avatarPath = meta.avatar ? `./${meta.avatar}` : './assets/avatar.jpg';
-
-    const heroLinks = (meta.links || [])
-      .map((link) => {
-        const primaryCls = link.primary ? ' pill-link--primary' : '';
-        return `<a class="pill-link${primaryCls}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} <span class="pill-link__arrow" aria-hidden="true">↗</span></a>`;
-      })
-      .join('\n        ');
-
-    const highlightsSection =
-      meta.highlights && meta.highlights.length > 0
-        ? `<div class="highlights" aria-label="Highlights">
-        ${meta.highlights
-          .map(
-            (h) => `<div class="metric-card">
-          <div class="metric-card__value">${escapeHtml(h.value)}</div>
-          <div class="metric-card__label">${escapeHtml(h.label)}</div>
-        </div>`
-          )
-          .join('\n        ')}
-      </div>`
-        : '';
-
-    const tocSection =
-      (cfg.showToc || page === 'resume') && headings.length > 0
-        ? `<nav class="toc" aria-label="Sections">
-      <span class="toc__label">Sections</span>
-      ${headings.map((h) => `<a class="toc__link" href="#${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`).join('\n      ')}
-    </nav>`
-        : '';
-
-    const printButton = cfg.pdf
-      ? `<a class="btn-chip btn-chip--print" href="./${cfg.pdf}" download title="Download PDF">PDF ↓</a>`
-      : cfg.printable || page === 'short' || page === 'resume'
-        ? `<button class="btn-chip btn-chip--print" id="print-btn" type="button" title="Print or save as PDF">PDF / Print</button>`
-        : '';
-
-    const robotsMeta = meta.robots
-      ? `<meta name="robots" content="${escapeHtml(meta.robots)}">`
-      : '';
-
-    const switchers = cfg.switchers
-      .map(
-        (s) => `<a class="switch-card" href="${s.href}">
-        <div class="switch-card__eyebrow">${escapeHtml(s.eyebrow)}</div>
-        <div class="switch-card__title">${escapeHtml(s.title)}</div>
-        <div class="switch-card__desc">${escapeHtml(s.desc)}</div>
-      </a>`
-      )
-      .join('\n      ');
-
-    const pageSwitcher = `<section class="page-switcher" aria-label="Related pages">\n      ${switchers}\n    </section>`;
-
-    const replacements = {
-      PAGE: escapeHtml(meta.page || page),
-      TITLE: escapeHtml(meta.title || meta.name || 'Dmitry Lakhvich'),
-      DESCRIPTION: escapeHtml(meta.description || meta.headline || ''),
-      ROBOTS_META: robotsMeta,
-      NAME: escapeHtml(meta.name || 'Dmitry Lakhvich'),
-      HANDLE: escapeHtml(meta.handle || '@ktt'),
-      ROLE: escapeHtml(meta.role || ''),
-      HEADLINE: escapeHtml(meta.headline || ''),
-      LOCATION: escapeHtml(meta.location || ''),
-      UPDATED: escapeHtml(meta.updated || ''),
-      AVATAR_URL: avatarPath,
-      PAGE_EYEBROW: escapeHtml(cfg.eyebrow),
-      NAV_ABOUT_ACTIVE: page === 'about' ? 'is-active' : '',
-      NAV_SHORT_ACTIVE: page === 'short' ? 'is-active' : '',
-      NAV_RESUME_ACTIVE: page === 'resume' ? 'is-active' : '',
-      RAW_MD_HREF: `./${cfg.md}`,
-      PRINT_BUTTON: printButton,
-      HERO_LINKS: heroLinks,
-      HIGHLIGHTS_SECTION: highlightsSection,
-      TOC_SECTION: tocSection,
-      BODY_HTML: bodyHtml,
-      PAGE_SWITCHER: pageSwitcher,
-    };
-
-    let pageHtml = template;
-    for (const [key, value] of Object.entries(replacements)) {
-      pageHtml = pageHtml.replaceAll(`{{${key}}}`, value);
-    }
-
+    const pageHtml = renderPageHtml(rawFile, {
+      page,
+      eyebrow: cfg.eyebrow,
+      pdfHref: cfg.pdf || '',
+      rawMdHref: `./${cfg.md}`,
+      showToc: Boolean(cfg.showToc || page === 'resume'),
+      switchers: cfg.switchers,
+    });
     fs.writeFileSync(path.join(OUT_DIR, cfg.out), pageHtml, 'utf8');
     generatedFiles.push(cfg.out);
   }
@@ -573,9 +573,11 @@ function serve(port = 8080) {
   });
 }
 
-build();
-if (process.argv.includes('--serve')) {
-  const portIdx = process.argv.indexOf('--port');
-  const port = portIdx !== -1 && process.argv[portIdx + 1] ? Number(process.argv[portIdx + 1]) : 8080;
-  serve(port);
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  build();
+  if (process.argv.includes('--serve')) {
+    const portIdx = process.argv.indexOf('--port');
+    const port = portIdx !== -1 && process.argv[portIdx + 1] ? Number(process.argv[portIdx + 1]) : 8080;
+    serve(port);
+  }
 }

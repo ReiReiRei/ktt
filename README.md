@@ -15,7 +15,6 @@ All bio text, links, metrics, and resume sections live in plain English `.md` fi
 | **About Me** (personal page) | [`content/about.md`](content/about.md) | <https://reireirei.github.io/ktt/> | — |
 | **Short Resume** (1-page) | [`content/resume-short.md`](content/resume-short.md) | <https://reireirei.github.io/ktt/short.html> | [`Dmitry_Lakhvich_CV_Short.pdf`](pdf/Dmitry_Lakhvich_CV_Short.pdf) |
 | **Full Resume / CV** | [`content/resume.md`](content/resume.md) | <https://reireirei.github.io/ktt/resume.html> | [`Dmitry_Lakhvich_CV.pdf`](pdf/Dmitry_Lakhvich_CV.pdf) |
-| **PowerX Tailored CV** *(direct link)* | [`content/resume-powerx.md`](content/resume-powerx.md) | <https://reireirei.github.io/ktt/powerx.html> | [`Dmitry_Lakhvich_CV_PowerX.pdf`](pdf/Dmitry_Lakhvich_CV_PowerX.pdf) |
 
 > **Note on earlier LinkedIn history:** LinkedIn masks past employer names and dates for unauthenticated visitors. Ready-to-uncomment role templates are included inside `content/resume.md` so earlier positions can be dropped in directly in Markdown.
 
@@ -36,6 +35,9 @@ node scripts/build.mjs
 # Build static site + generate all A4 PDFs into pdf/
 node scripts/build-pdf.mjs
 
+# Render any standalone local Markdown resume (e.g. under gitignored local/) to PDF
+node scripts/build-pdf.mjs --input local/resume-ai-infra.md --output local/cv.pdf
+
 # Build and serve locally at http://127.0.0.1:8080
 node scripts/build.mjs --serve
 ```
@@ -52,8 +54,7 @@ To export a crisp **1-page Short CV** or **Full CV PDF**, open the Short CV or F
 ├── content/
 │   ├── about.md               # Personal landing page (EN)
 │   ├── resume-short.md        # 1-page Short Resume (EN)
-│   ├── resume.md              # Full Resume / CV (EN)
-│   └── resume-powerx.md       # Tailored CV for PowerX (EN, direct link)
+│   └── resume.md              # Full Resume / CV (EN)
 ├── scripts/
 │   └── build.mjs              # Zero-dependency Markdown -> static HTML builder
 ├── src/

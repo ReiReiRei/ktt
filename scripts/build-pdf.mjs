@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Generates crisp, print-ready A4 PDFs from the built HTML pages using headless Chrome.
+ * Generates crisp, print-ready A4 PDFs from built HTML pages or a single Markdown file.
  * Zero npm dependencies. Works on macOS (Google Chrome) and Linux (google-chrome / chromium).
  *
  * Usage:
- *   node scripts/build-pdf.mjs
+ *   node scripts/build-pdf.mjs                                           # build public site + pdf/*.pdf
+ *   node scripts/build-pdf.mjs --input local/cv.md --output local/cv.pdf # render one local Markdown file to PDF
  */
 
 import fs from 'node:fs';
@@ -13,6 +14,7 @@ import http from 'node:http';
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { build, renderPageHtml } from './build.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -23,7 +25,6 @@ const SITE_DIR = path.join(ROOT, '_site');
 const PDF_DIR = path.join(ROOT, 'pdf');
 
 const PDF_TARGETS = [
-  { html: 'powerx.html', pdf: 'Dmitry_Lakhvich_CV_PowerX.pdf' },
   { html: 'short.html', pdf: 'Dmitry_Lakhvich_CV_Short.pdf' },
   { html: 'resume.html', pdf: 'Dmitry_Lakhvich_CV.pdf' },
 ];
@@ -55,7 +56,7 @@ function findChrome() {
   throw new Error('Could not locate Chrome/Chromium binary. Set CHROME_BIN to your Chrome executable.');
 }
 
-function startStaticServer(dir) {
+function startStaticServer(dir, extraRoutes = new Map()) {
   const mime = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
@@ -71,6 +72,11 @@ function startStaticServer(dir) {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       const cleanUrl = (req.url || '/').split('?')[0];
+      if (extraRoutes.has(cleanUrl)) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(extraRoutes.get(cleanUrl));
+        return;
+      }
       let filePath = path.join(dir, cleanUrl === '/' ? 'index.html' : cleanUrl);
       if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
         filePath = path.join(filePath, 'index.html');
@@ -98,38 +104,65 @@ function countPdfPages(filePath) {
   return matches ? matches.length : 0;
 }
 
+function getArg(flag) {
+  const idx = process.argv.indexOf(flag);
+  return idx !== -1 && process.argv[idx + 1] ? process.argv[idx + 1] : null;
+}
+
+async function printUrlToPdf(chrome, url, outFile) {
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  await execFileAsync(chrome, [
+    '--headless=new',
+    '--disable-gpu',
+    '--no-sandbox',
+    '--no-pdf-header-footer',
+    '--virtual-time-budget=3000',
+    `--print-to-pdf=${outFile}`,
+    url,
+  ]);
+  const bytes = fs.statSync(outFile).size;
+  const pages = countPdfPages(outFile);
+  console.log(`Generated ${path.relative(ROOT, outFile)} (${pages} page${pages === 1 ? '' : 's'}, ${Math.round(bytes / 1024)} KB)`);
+}
+
 async function main() {
-  // Always ensure fresh HTML build first
-  execFileSync(process.execPath, [path.join(__dirname, 'build.mjs')], { stdio: 'inherit' });
-
+  build();
   const chrome = findChrome();
-  fs.mkdirSync(PDF_DIR, { recursive: true });
 
+  const inputArg = getArg('--input');
+  const outputArg = getArg('--output');
+
+  if (inputArg) {
+    const inputPath = path.resolve(ROOT, inputArg);
+    const outFile = outputArg
+      ? path.resolve(ROOT, outputArg)
+      : path.join(path.dirname(inputPath), `${path.basename(inputPath, path.extname(inputPath))}.pdf`);
+    const rawMd = fs.readFileSync(inputPath, 'utf8');
+    const html = renderPageHtml(rawMd, { page: 'resume', showToc: false, switchers: [] });
+    const extraRoutes = new Map([['/__single__.html', html]]);
+    const { server, port } = await startStaticServer(SITE_DIR, extraRoutes);
+    try {
+      await printUrlToPdf(chrome, `http://127.0.0.1:${port}/__single__.html`, outFile);
+    } finally {
+      server.closeAllConnections?.();
+      server.close();
+    }
+    return;
+  }
+
+  fs.mkdirSync(PDF_DIR, { recursive: true });
   const { server, port } = await startStaticServer(SITE_DIR);
 
   try {
     for (const target of PDF_TARGETS) {
       const outFile = path.join(PDF_DIR, target.pdf);
-      const url = `http://127.0.0.1:${port}/${target.html}`;
-      await execFileAsync(chrome, [
-        '--headless=new',
-        '--disable-gpu',
-        '--no-sandbox',
-        '--no-pdf-header-footer',
-        '--virtual-time-budget=3000',
-        `--print-to-pdf=${outFile}`,
-        url,
-      ]);
-      const bytes = fs.statSync(outFile).size;
-      const pages = countPdfPages(outFile);
-      console.log(`Generated pdf/${target.pdf} (${pages} page${pages === 1 ? '' : 's'}, ${Math.round(bytes / 1024)} KB)`);
+      await printUrlToPdf(chrome, `http://127.0.0.1:${port}/${target.html}`, outFile);
     }
   } finally {
     server.closeAllConnections?.();
     server.close();
   }
 
-  // Re-copy pdf/ into _site/pdf/ so local _site/ also serves fresh PDFs
   const sitePdfDir = path.join(SITE_DIR, 'pdf');
   fs.mkdirSync(sitePdfDir, { recursive: true });
   for (const target of PDF_TARGETS) {
