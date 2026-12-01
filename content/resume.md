@@ -127,11 +127,12 @@ LinkedIn profile or LinkedIn PDF export:
 
 *Profiles: [ORCID 0000-0002-2267-4204](https://orcid.org/0000-0002-2267-4204) · [IEEE Xplore](https://ieeexplore.ieee.org/author/466715830149381) · [DBLP](https://dblp.org/pid/196/0810)*
 
-1. **Sukhobokov A.A., Sukhobokov A.V., Lakhvich D.S., Tikhonov I.V.** — *Problems and prospects of creating APS for multinational companies*. Software Products and Systems, 2016, Vol. 29, No. 4, pp. 5–14. ([PDF](http://www.swsys.ru/files/2016-4/_5-14.pdf))
-2. **Sukhobokov A., Baklikov V., Lakhvich D., Sukhobokov A., Tikhonov I.** — *An Approach to Improvement of Master's and PhD's Studies in Data Processing and Management Systems*. In: *Handbook of Research on Engineering Education in a Global Context* (2 Volumes), ISBN-13: 9781522533955.
-3. **Lakhvich D.** — *Supply Chains and Transfer Prices Optimization Using Apache Hadoop Infrastructure and IBM ILOG CPLEX Solver*. Cloud of Science, 2015, Vol. 2, No. 3, pp. 430–436. ([PDF](https://cloudofscience.ru/sites/default/files/pdf/CoS_2_430.pdf))
-4. **Sukhobokov A.A., Lakhvich D.S.** — *Impact tools BigData on the development of scientific disciplines related to the simulation*. Science and Education (BMSTU), 2015.
-5. **Lakhvich D.** — *Using CAPTCHA in a Massive Free Association Experiment on the Internet*. AIST (Supplement), 2014, pp. 167–171. ([DBLP](https://dblp.org/pid/196/0810))
+1. **Sukhobokov A.A., Gapanyuk Y.E., Vetoshkin A.A., Mironova A.R., Nikolskiy D.R., Morozevich M.A., Klyukin N.A., Afanasev R.A., Lakhvich D.S.** — *Universal Data Model as a Way to Build Multi-Paradigm Data Lakes*. *2024 9th International Conference on Big Data Analytics (ICBDA)*, IEEE, Tokyo, Japan, Mar 2024, pp. 203–211. DOI: `10.1109/ICBDA61153.2024.10607189` ([IEEE Xplore](https://ieeexplore.ieee.org/document/10607189/))
+2. **Sukhobokov A.A., Sukhobokov A.V., Lakhvich D.S., Tikhonov I.V.** — *Problems and prospects of creating APS for multinational companies*. Software Products and Systems, 2016, Vol. 29, No. 4, pp. 5–14. ([PDF](http://www.swsys.ru/files/2016-4/_5-14.pdf))
+3. **Sukhobokov A., Baklikov V., Lakhvich D., Sukhobokov A., Tikhonov I.** — *An Approach to Improvement of Master's and PhD's Studies in Data Processing and Management Systems*. In: *Handbook of Research on Engineering Education in a Global Context* (2 Volumes), ISBN-13: 9781522533955.
+4. **Lakhvich D.** — *Supply Chains and Transfer Prices Optimization Using Apache Hadoop Infrastructure and IBM ILOG CPLEX Solver*. Cloud of Science, 2015, Vol. 2, No. 3, pp. 430–436. ([PDF](https://cloudofscience.ru/sites/default/files/pdf/CoS_2_430.pdf))
+5. **Sukhobokov A.A., Lakhvich D.S.** — *Impact tools BigData on the development of scientific disciplines related to the simulation*. Science and Education (BMSTU), 2015.
+6. **Lakhvich D.** — *Using CAPTCHA in a Massive Free Association Experiment on the Internet*. AIST (Supplement), 2014, pp. 167–171. ([DBLP](https://dblp.org/pid/196/0810))
 
 ---
 
