@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="author" content="{{NAME}}">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:image" content="{{AVATAR_URL}}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ktt-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-{{PAGE}}">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar__inner">
+      <a class="brand" href="./index.html" aria-label="{{NAME}}">
+        <span class="brand__mark" aria-hidden="true">DL</span>
+        <span class="brand__handle">{{HANDLE}}</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav__link {{NAV_ABOUT_ACTIVE}}" href="./index.html">About</a>
+        <a class="nav__link {{NAV_SHORT_ACTIVE}}" href="./short.html">Short CV</a>
+        <a class="nav__link {{NAV_RESUME_ACTIVE}}" href="./resume.html">Full CV</a>
+      </nav>
+
+      <div class="controls">
+        <a class="btn-chip" href="{{RAW_MD_HREF}}" title="View raw Markdown source" aria-label="View raw Markdown source">
+          <span class="mono">.md</span>
+        </a>
+        {{PRINT_BUTTON}}
+        <button class="btn-icon" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="container" role="main">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__top">
+        <img class="hero__avatar" src="{{AVATAR_URL}}" alt="{{NAME}}" width="96" height="96">
+        <div class="hero__identity">
+          <div class="hero__eyebrow mono">{{PAGE_EYEBROW}}</div>
+          <h1 id="hero-name" class="hero__name">{{NAME}}</h1>
+          <p class="hero__role">{{ROLE}}</p>
+          <p class="hero__location mono">{{LOCATION}}</p>
+        </div>
+      </div>
+
+      <p class="hero__headline">{{HEADLINE}}</p>
+
+      <div class="hero__actions">
+        {{HERO_LINKS}}
+      </div>
+
+      {{HIGHLIGHTS_SECTION}}
+    </section>
+
+    {{TOC_SECTION}}
+
+    <article class="prose">
+      {{BODY_HTML}}
+    </article>
+
+    {{PAGE_SWITCHER}}
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__meta mono">
+        <span>{{NAME}}</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated {{UPDATED}}</span>
+        <span aria-hidden="true">·</span>
+        <a href="{{RAW_MD_HREF}}">Markdown source</a>
+      </div>
+      <div class="footer__note">
+        Content stored in Markdown · Zero-framework static build
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
