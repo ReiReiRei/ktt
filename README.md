@@ -15,6 +15,7 @@ All bio text, links, metrics, and resume sections live in plain English `.md` fi
 | **About Me** (personal page) | [`content/about.md`](content/about.md) | <https://reireirei.github.io/ktt/> |
 | **Short Resume** (1-page PDF-ready) | [`content/resume-short.md`](content/resume-short.md) | <https://reireirei.github.io/ktt/short.html> |
 | **Full Resume / CV** | [`content/resume.md`](content/resume.md) | <https://reireirei.github.io/ktt/resume.html> |
+| **PowerX Tailored CV** *(direct link)* | [`content/resume-powerx.md`](content/resume-powerx.md) | <https://reireirei.github.io/ktt/powerx.html> |
 
 > **Note on earlier LinkedIn history:** LinkedIn masks past employer names and dates for unauthenticated visitors. Ready-to-uncomment role templates are included inside `content/resume.md` so earlier positions can be dropped in directly in Markdown.
 
@@ -48,7 +49,8 @@ To export a crisp **1-page Short CV** or **Full CV PDF**, open the Short CV or F
 ├── content/
 │   ├── about.md               # Personal landing page (EN)
 │   ├── resume-short.md        # 1-page Short Resume (EN)
-│   └── resume.md              # Full Resume / CV (EN)
+│   ├── resume.md              # Full Resume / CV (EN)
+│   └── resume-powerx.md       # Tailored CV for PowerX (EN, direct link)
 ├── scripts/
 │   └── build.mjs              # Zero-dependency Markdown -> static HTML builder
 ├── src/

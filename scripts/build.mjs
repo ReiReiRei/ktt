@@ -45,9 +45,22 @@ const PAGES = {
     md: 'content/resume.md',
     out: 'resume.html',
     eyebrow: '02 // Full Curriculum Vitae',
+    printable: true,
+    showToc: true,
     switchers: [
       { eyebrow: 'Overview', title: '← About Me', desc: 'Concise personal page and current focus.', href: './index.html' },
       { eyebrow: '1-Page Summary', title: 'Short Resume →', desc: 'Compact 1-page version ready for PDF export.', href: './short.html' },
+    ],
+  },
+  powerx: {
+    md: 'content/resume-powerx.md',
+    out: 'powerx.html',
+    eyebrow: 'Tailored CV // PowerX (AI Platform & Inference Infrastructure)',
+    printable: true,
+    showToc: true,
+    switchers: [
+      { eyebrow: 'Overview', title: '← About Me', desc: 'Personal profile, current work, and open-source projects.', href: './index.html' },
+      { eyebrow: 'Complete CV', title: 'Full General Resume →', desc: 'Full curriculum vitae with talks and all 5 publications.', href: './resume.html' },
     ],
   },
 };
@@ -450,7 +463,7 @@ function build() {
         : '';
 
     const tocSection =
-      page === 'resume' && headings.length > 0
+      (cfg.showToc || page === 'resume') && headings.length > 0
         ? `<nav class="toc" aria-label="Sections">
       <span class="toc__label">Sections</span>
       ${headings.map((h) => `<a class="toc__link" href="#${escapeHtml(h.id)}">${escapeHtml(h.text)}</a>`).join('\n      ')}
@@ -458,9 +471,13 @@ function build() {
         : '';
 
     const printButton =
-      page === 'short' || page === 'resume'
+      cfg.printable || page === 'short' || page === 'resume'
         ? `<button class="btn-chip btn-chip--print" id="print-btn" type="button" title="Print or save as PDF">PDF / Print</button>`
         : '';
+
+    const robotsMeta = meta.robots
+      ? `<meta name="robots" content="${escapeHtml(meta.robots)}">`
+      : '';
 
     const switchers = cfg.switchers
       .map(
@@ -475,9 +492,10 @@ function build() {
     const pageSwitcher = `<section class="page-switcher" aria-label="Related pages">\n      ${switchers}\n    </section>`;
 
     const replacements = {
-      PAGE: escapeHtml(page),
+      PAGE: escapeHtml(meta.page || page),
       TITLE: escapeHtml(meta.title || meta.name || 'Dmitry Lakhvich'),
       DESCRIPTION: escapeHtml(meta.description || meta.headline || ''),
+      ROBOTS_META: robotsMeta,
       NAME: escapeHtml(meta.name || 'Dmitry Lakhvich'),
       HANDLE: escapeHtml(meta.handle || '@ktt'),
       ROLE: escapeHtml(meta.role || ''),
