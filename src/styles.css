@@ -898,6 +898,8 @@ button:focus-visible {
     padding: 4pt 6pt;
     box-shadow: none;
     border: 0.6pt solid #d4d4d0;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .metric-card__value {
@@ -952,6 +954,13 @@ button:focus-visible {
 
   .prose li {
     margin: 1.8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .prose tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .prose hr {

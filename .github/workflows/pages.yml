@@ -26,8 +26,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Build static site from Markdown
-        run: node scripts/build.mjs
+      - name: Build static site and PDFs from Markdown
+        run: node scripts/build-pdf.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -10,12 +10,12 @@ Personal landing page, 1-page short resume, and full CV — with **100% of conte
 
 All bio text, links, metrics, and resume sections live in plain English `.md` files (readable directly on GitHub as well as rendered on the website):
 
-| Page | Markdown Source | Live URL |
-| --- | --- | --- |
-| **About Me** (personal page) | [`content/about.md`](content/about.md) | <https://reireirei.github.io/ktt/> |
-| **Short Resume** (1-page PDF-ready) | [`content/resume-short.md`](content/resume-short.md) | <https://reireirei.github.io/ktt/short.html> |
-| **Full Resume / CV** | [`content/resume.md`](content/resume.md) | <https://reireirei.github.io/ktt/resume.html> |
-| **PowerX Tailored CV** *(direct link)* | [`content/resume-powerx.md`](content/resume-powerx.md) | <https://reireirei.github.io/ktt/powerx.html> |
+| Page | Markdown Source | Live URL | PDF |
+| --- | --- | --- | --- |
+| **About Me** (personal page) | [`content/about.md`](content/about.md) | <https://reireirei.github.io/ktt/> | — |
+| **Short Resume** (1-page) | [`content/resume-short.md`](content/resume-short.md) | <https://reireirei.github.io/ktt/short.html> | [`Dmitry_Lakhvich_CV_Short.pdf`](pdf/Dmitry_Lakhvich_CV_Short.pdf) |
+| **Full Resume / CV** | [`content/resume.md`](content/resume.md) | <https://reireirei.github.io/ktt/resume.html> | [`Dmitry_Lakhvich_CV.pdf`](pdf/Dmitry_Lakhvich_CV.pdf) |
+| **PowerX Tailored CV** *(direct link)* | [`content/resume-powerx.md`](content/resume-powerx.md) | <https://reireirei.github.io/ktt/powerx.html> | [`Dmitry_Lakhvich_CV_PowerX.pdf`](pdf/Dmitry_Lakhvich_CV_PowerX.pdf) |
 
 > **Note on earlier LinkedIn history:** LinkedIn masks past employer names and dates for unauthenticated visitors. Ready-to-uncomment role templates are included inside `content/resume.md` so earlier positions can be dropped in directly in Markdown.
 
@@ -32,6 +32,9 @@ Requires only Node.js (no `npm install` needed):
 ```bash
 # Build static site into _site/
 node scripts/build.mjs
+
+# Build static site + generate all A4 PDFs into pdf/
+node scripts/build-pdf.mjs
 
 # Build and serve locally at http://127.0.0.1:8080
 node scripts/build.mjs --serve

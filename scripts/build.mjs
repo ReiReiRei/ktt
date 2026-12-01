@@ -20,6 +20,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, 'src');
 const CONTENT_DIR = path.join(ROOT, 'content');
 const ASSETS_DIR = path.join(ROOT, 'assets');
+const PDF_DIR = path.join(ROOT, 'pdf');
 const OUT_DIR = path.join(ROOT, '_site');
 
 const PAGES = {
@@ -35,6 +36,7 @@ const PAGES = {
   short: {
     md: 'content/resume-short.md',
     out: 'short.html',
+    pdf: 'pdf/Dmitry_Lakhvich_CV_Short.pdf',
     eyebrow: '01 // 1-Page Executive Summary',
     switchers: [
       { eyebrow: 'Overview', title: '← About Me', desc: 'Current projects, philosophy, and topics to discuss.', href: './index.html' },
@@ -44,6 +46,7 @@ const PAGES = {
   resume: {
     md: 'content/resume.md',
     out: 'resume.html',
+    pdf: 'pdf/Dmitry_Lakhvich_CV.pdf',
     eyebrow: '02 // Full Curriculum Vitae',
     printable: true,
     showToc: true,
@@ -55,6 +58,7 @@ const PAGES = {
   powerx: {
     md: 'content/resume-powerx.md',
     out: 'powerx.html',
+    pdf: 'pdf/Dmitry_Lakhvich_CV_PowerX.pdf',
     eyebrow: 'Tailored CV // PowerX (AI Platform & Inference Infrastructure)',
     printable: true,
     showToc: true,
@@ -430,6 +434,9 @@ function build() {
   fs.copyFileSync(path.join(SRC_DIR, 'app.js'), path.join(OUT_DIR, 'app.js'));
   copyDirRecursive(ASSETS_DIR, path.join(OUT_DIR, 'assets'));
   copyDirRecursive(CONTENT_DIR, path.join(OUT_DIR, 'content'));
+  if (fs.existsSync(PDF_DIR)) {
+    copyDirRecursive(PDF_DIR, path.join(OUT_DIR, 'pdf'));
+  }
   fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '');
 
   const generatedFiles = [];
@@ -470,8 +477,9 @@ function build() {
     </nav>`
         : '';
 
-    const printButton =
-      cfg.printable || page === 'short' || page === 'resume'
+    const printButton = cfg.pdf
+      ? `<a class="btn-chip btn-chip--print" href="./${cfg.pdf}" download title="Download PDF">PDF ↓</a>`
+      : cfg.printable || page === 'short' || page === 'resume'
         ? `<button class="btn-chip btn-chip--print" id="print-btn" type="button" title="Print or save as PDF">PDF / Print</button>`
         : '';
 
