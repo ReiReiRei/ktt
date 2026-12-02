@@ -1,0 +1,48 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "vps-deploy"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build static site and PDFs from Markdown
+        run: node scripts/build-pdf.mjs
+
+      - name: Setup SSH deploy key
+        env:
+          KTT_DEPLOY_KEY: ${{ secrets.KTT_DEPLOY_KEY }}
+        run: |
+          install -m 600 -D /dev/null ~/.ssh/id_ed25519
+          printf '%s\n' "$KTT_DEPLOY_KEY" > ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 45.136.124.251 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy to VPS (rsync into webroot)
+        run: rsync -rlptD --delete --checksum _site/ root@45.136.124.251:/
+
+      - name: Verify deployment
+        run: |
+          sleep 3
+          for host in ktt.dev dmitrylakhvich.com; do
+            code=$(curl -fsSI --max-time 30 -o /dev/null -w "%{http_code}" "https://$host/")
+            echo "https://$host/ -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
