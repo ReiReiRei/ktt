@@ -17,7 +17,7 @@ All bio text, links, metrics, and resume sections live in plain English `.md` fi
 | **Short Resume** (1-page) | [`content/resume-short.md`](content/resume-short.md) | <https://reireirei.github.io/ktt/short.html> | [`Dmitry_Lakhvich_CV_Short.pdf`](pdf/Dmitry_Lakhvich_CV_Short.pdf) |
 | **Full Resume / CV** | [`content/resume.md`](content/resume.md) | <https://reireirei.github.io/ktt/resume.html> | [`Dmitry_Lakhvich_CV.pdf`](pdf/Dmitry_Lakhvich_CV.pdf) |
 
-> **Note on earlier LinkedIn history:** LinkedIn masks past employer names and dates for unauthenticated visitors. Ready-to-uncomment role templates are included inside `content/resume.md` so earlier positions can be dropped in directly in Markdown.
+Employment dates in the full CV come from Dmitry's own résumé; overlapping roles are listed separately.
 
 ## Updating Content
 

@@ -37,7 +37,9 @@ interests:
 
 My route into AI was through data engineering.
 
-I studied rocket science and computer science at Bauman Moscow State Technical University. I went on to build warehouses, data lakes and streaming pipelines in banking, telecom, e-commerce and proptech. Today I lead the data platform at M2. Alongside that work, I write open-source tools for coding agents and teach distributed data processing.
+I studied rocket science and computer science at Bauman Moscow State Technical University. My early work was close to the hardware: real-time embedded software, then Linux network drivers for IBM System z. At MaximaTelecom I worked on the other end of the network, processing streams of Wi-Fi events with Kafka and Spark.
+
+At Tele2 I built a five-person data engineering team from scratch. At M2 I set up a Data & Analytics department with two teams: one for data and systems analysis, the other for platform engineering. I own the budget as well as the architecture, so a decision about which model to run is also a decision about what my team can afford to keep running. My [work history](./resume.html#experience) covers the roles in between.
 
 ## Engineering decisions
 

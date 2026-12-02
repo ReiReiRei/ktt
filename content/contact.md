@@ -30,4 +30,21 @@ For a collaboration or a talk, [send me a message on LinkedIn](https://www.linke
 
 ## Topics I can speak about
 
-Building an internal AI platform at M2; deciding when Spark and Trino belong together; and tracing a coding agent’s model usage back to the task it completed. See [my talks and writing](./index.html#selected-talks-writing) for recordings and examples.
+**AI in production**
+
+- When is a dedicated GPU worth the cost? Sizing a self-hosted LLM service for the people who depend on it.
+- What did a coding agent spend on one pull request? Connecting model calls to commits and setting budgets before a task starts.
+- Is a support chatbot ready for rollout? Evaluating a pilot against queue wait times and the work still left to people.
+
+**Data engineering**
+
+- Spark, Trino, or both? Choosing where to transform data and where to query it in place.
+- Streaming or batch? Deciding which events need an answer now and which can wait for the next run.
+- Who owns a pipeline after launch? Using data quality checks, monitoring, and service levels to make the handover explicit.
+
+**Engineering leadership**
+
+- How do you build a data engineering team from scratch? Choosing the first hires and defining where engineering ends and analytics begins.
+- What belongs in a platform budget? Weighing headcount, infrastructure, and tooling against the work teams actually need to deliver.
+
+See [my talks and writing](./index.html#selected-talks-writing) for recordings and examples.

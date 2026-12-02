@@ -60,36 +60,81 @@ Over **15+ years** I have led data engineering, high-load backend/data systems, 
 - Designed and built **[RAIDER](https://github.com/yabaninai/raider)** (`Scala 3`, `ZIO 2`, `MIT`), a composable agent-workflow engine and headless CLI/REPL for inspecting repositories, applying code changes, running verification gates, and coordinating reviews locally or in CI.
 
 ### Head of Data Platform — M2 (Real Estate Ecosystem)
-*Proptech Ecosystem (~600 employees) · Moscow, Russia*
+*December 2023 – present · Proptech · Moscow, Russia*
 
-- Led the Data Platform Development Department, owning platform strategy, architecture, and delivery of internal AI capabilities.
+- Established the Data & Analytics department with a data and systems analysis team and a data platform engineering team. Hire and mentor engineers and analysts, review performance, and plan promotions and career development.
+- Own the platform roadmap and annual budget for people, infrastructure, and tooling. Work with business teams to set priorities, forecast capacity, and decide which AI pilots to take into production.
+- Set architectural standards, service levels, monitoring, and operational procedures for the data platform. Select new tools and decide when to retire legacy systems. The stack includes Trino, dbt, Airflow, ClickHouse, Iceberg, Spark, DataHub, Kubernetes, and Superset.
 - Architected and deployed M2's internal self-hosted AI platform (`Open WebUI`, `LiteLLM`, `llama.cpp`, `Gemma 3 27B` on dedicated NVIDIA A100 GPU in Yandex Cloud) around three economic layers: fixed availability cost, team-level token attribution, and application business metrics.
 - Evaluated preemptible vs. dedicated GPU capacity (~5,000 RUB/day vs. ~11,800 RUB/day on a ~353,000 RUB/month VM bill where the A100 represented ~83% of compute spend); selected dedicated capacity to guarantee 24/7 production availability for internal users.
 - Achieved **195 active users** (~33% of ~600 employees) organically via the internal "M2 Typewriter" interface (drafting, analysis, document retrieval) with zero mandatory rollout.
 - Built and piloted **Marsik**, a HelpDesk AI routing agent focused on Electronic Registration (**5,000+ messages**): reached **~95% classification accuracy**, a **33% reduction in first-line routine work** on the target topic, and a **38% reduction in median queue waiting time** across all support topics.
 - Delivered a commercial department document parsing and summarization pilot through the shared platform interface — intentionally deferring CRM write integration until output quality and workflow economics justified engineering and maintenance overhead.
 
-### Data Engineering & Platform Leadership (Prior 10+ Years)
-*Banking · Telecom · E-Commerce · Proptech · Russia, Singapore, Uzbekistan*
+### Uzum Technologies & KazanExpress
 
-- Progressed from data & distributed-systems engineering into architecture and platform leadership roles across large-scale enterprises and high-growth companies in Russia, Singapore, and Uzbekistan.
-- Designed and operated enterprise data warehouses, data lakes, streaming ETL/ELT pipelines (`Apache Spark`, `Apache Hadoop`, `Scala`, `Trino`, `SQL`), BI platforms, and high-load analytical services.
-- Built and mentored engineering teams, defined platform roadmaps, and led cross-functional negotiations between data, product, infrastructure, and business stakeholders.
+- **Head of Data Platform, Uzum Technologies** · February 2023 – December 2023.
+- **Head of Data Engineering Department, KazanExpress** · September 2022 – December 2023.
 
-<!--
-===========================================================================
-LINKEDIN EXPERIENCE EXPANSION TEMPLATE
-LinkedIn hides prior employers and dates behind login for guest requests.
-Copy and uncomment the blocks below to add each earlier role from your
-LinkedIn profile or LinkedIn PDF export:
+Across these overlapping roles, designed data platforms for Uzum Market and the wider Uzum ecosystem. Led data engineering teams, allocated people and resources, and agreed on architecture and delivery processes with the ecosystem's businesses.
 
-### Role Title — Company Name
-*YYYY–YYYY · City, Country*
+### Lead Data Engineer / Product Owner — T Bank
+*January 2022 – February 2023*
 
-- Key architectural or leadership impact with measurable outcome.
-- Core systems, scale, or team scope owned.
-===========================================================================
--->
+Owned the bank's Trino-based data virtualization product.
+
+### Entrepreneur — Antler
+*June 2022 – August 2022*
+
+### Head of Big Data Platform — Rosbank
+*September 2021 – December 2021*
+
+Reported to the Chief Data Officer. Investigated options for a new data platform and owned the product and its proposed architecture.
+
+### Head of Development Team — Tele2
+*November 2019 – December 2021*
+
+Built a five-person data engineering team from scratch and owned its engineering service. Designed the lake and warehouse architecture, deployed the initial on-premises Airflow, Kubernetes, and GitLab infrastructure, and introduced code review and CI/CD. Worked with analysts and support teams to take data products from development into operation.
+
+### Data Engineer — Lamoda
+*November 2018 – November 2019*
+
+Designed and built data lake and warehouse pipelines with Spark, Hive, and Airflow. Provided technical leadership to R&D and analytics teams on data quality, governance, and pipeline operations.
+
+### Data Engineer / Senior Scala Software Engineer — MaximaTelecom
+*April 2017 – December 2018*
+
+Built distributed Scala applications with Akka Cluster, designed a Hadoop compute cluster, and processed IoT streams with Kafka, Flume, and Spark Streaming. Projects included Wi-Fi user positioning, detection of fraudulent hotspots, and hyperlocal targeting.
+
+### Senior Software Engineer — Raiffeisenbank
+*June 2018 – November 2018*
+
+Implemented banking backend services in Scala.
+
+### Senior Research Engineer — Tookitaki
+*April 2018 – July 2018*
+
+Built machine-learning pipelines, provided technical leadership to the data science team, and advised on distributed data processing.
+
+### Senior Software Engineer — Luxoft, Russian Post project
+*July 2016 – March 2017*
+
+Developed Scala and Java services for event processing and scheduling. Wrote Spark batch jobs and streaming pipelines using Kafka, Cassandra, and PostgreSQL; built shared libraries and managed cluster workflows.
+
+### Big Data Engineer — Optimal Management LLC / Bauman MSTU
+*September 2013 – July 2016*
+
+Built tools to optimize supply chains and transfer prices for multinational companies. Combined distributed computation on Hadoop and Spark with IBM ILOG CPLEX and developed Scala services for the optimization tools.
+
+### Software Engineer — IBM
+*April 2015 – June 2016*
+
+Developed Linux device drivers and networking features for IBM System z. Improved network support for KVM and z/VM guests, maintained continuous test environments, and prepared backports for customers.
+
+### Software Engineer — Central Institute of Automatics and Hydraulics
+*February 2012 – April 2015*
+
+Developed real-time software for embedded systems, Linux kernel modules and PCI drivers, and protocols for exchanging data between system components.
 
 ---
 

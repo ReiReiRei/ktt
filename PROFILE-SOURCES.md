@@ -18,3 +18,5 @@ The homepage is a selection, not a search-results dump. This research ledger sta
 | [Data Engineers](https://t.me/hadoopusers) and [Data jobs feed](https://t.me/datajobschannel) | Two separate community projects. The owner confirms he runs the latter; its description links the same contact. | One biographical mention on the homepage. No hiring funnel, live subscriber counter or advertised vacancies. |
 
 The old Cloud of Science PDF URL returned 404; keep the author's bibliographic citation without the broken download. No guessed earlier employers/dates, unrelated namesakes, private accounts or personal details beyond the contact channels supplied for publication.
+
+**Employment history:** Dmitry supplied the titles, date ranges, and responsibilities for M2 and the earlier roles directly from his main résumé. These are first-person career records, not independently verified employment records. Overlapping periods are retained; no assumption is made about employment contracts or whether those periods should be added together.

@@ -46,15 +46,15 @@ Hands-on engineering leader and systems architect with **15+ years** building da
 - Built **[RAIDER](https://github.com/yabaninai/raider)** *(Scala 3, ZIO 2, MIT)*: composable coding-agent workflows for repository inspection, code changes, verification, and CI orchestration.
 
 ### Head of Data Platform — M2 (Real Estate Ecosystem, ~600 employees)
-*Proptech · Data & Internal AI Platform*
+*December 2023 – present · Proptech*
 
-- Architected and operated M2's self-hosted enterprise AI platform (`Open WebUI`, `LiteLLM`, `llama.cpp`, `Gemma 3 27B`, A100 GPU / Yandex Cloud) with team-level token accounting, budgets, and 24/7 availability discipline.
+- Established the Data & Analytics department, own the platform budget, and launched a self-hosted LLM platform with team-level token accounting.
 - Reached **195 organic users** without forced rollout; shipped **Marsik** HelpDesk AI routing pilot (**5,000+ messages**, **~95% accuracy** on Electronic Registration, **−33% L1 routine work**, **−38% median queue wait time** across all topics) and validated commercial document summarization before committing to CRM integration cost.
 
-### Data Engineering & Platform Leadership — Banking, Telecom & E-Commerce
-*Prior 10+ years · Russia, Singapore, Uzbekistan*
+### Selected earlier roles
 
-- Led enterprise data warehouses, data lakes, streaming pipelines, BI ecosystems, and engineering teams end to end — from high-load architecture and distributed computing to stakeholder alignment and delivery governance.
+- **Uzum Technologies / KazanExpress:** Led data engineering teams and designed platforms for Uzum Market and the wider ecosystem. **T Bank:** Owned the Trino data virtualization product.
+- **Tele2:** Built a five-person data engineering team and its on-premises infrastructure. **IBM:** Developed Linux networking and device drivers for System z.
 
 ## Core Technical Stack
 
