@@ -25,12 +25,12 @@ links:
 highlights:
   - value: "15+ yrs"
     label: "Data & AI platforms"
-  - value: "~95%"
-    label: "HelpDesk AI routing accuracy"
-  - value: "−38%"
-    label: "Median support queue wait"
-  - value: "5,100+"
-    label: "Data Engineers community"
+interests:
+  - "AI-SDLC & agents"
+  - "Tokenomics"
+  - "Self-hosted AI"
+  - "Data platforms"
+  - "Open source"
 ---
 
 # Dmitry Lakhvich

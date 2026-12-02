@@ -426,17 +426,35 @@ export function renderPageHtml(rawFile, { page = 'resume', eyebrow = '', pdfHref
     })
     .join('\n        ');
 
-  const highlightsSection =
+  const metricCards =
     meta.highlights && meta.highlights.length > 0
-      ? `<div class="highlights" aria-label="Highlights">
-        ${meta.highlights
+      ? meta.highlights
           .map(
             (h) => `<div class="metric-card">
           <div class="metric-card__value">${escapeHtml(h.value)}</div>
           <div class="metric-card__label">${escapeHtml(h.label)}</div>
         </div>`
           )
+          .join('\n        ')
+      : '';
+
+  const interestTags =
+    meta.interests && meta.interests.length > 0
+      ? `<div class="interest-tags" aria-label="Zones of interest">
+        ${meta.interests
+          .map(
+            (tag) =>
+              `<span class="interest-tag mono">${escapeHtml(tag)}</span>`
+          )
           .join('\n        ')}
+      </div>`
+      : '';
+
+  const highlightsSection =
+    metricCards || interestTags
+      ? `<div class="highlights" aria-label="Highlights">
+        ${metricCards}
+        ${interestTags}
       </div>`
       : '';
 

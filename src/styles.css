@@ -444,6 +444,31 @@ button:focus-visible {
   line-height: 1.35;
 }
 
+/* Zones of interest — chips sharing the highlights grid row */
+.interest-tags {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.interest-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
 /* Table of Contents bar (Full Resume) */
 .toc {
   margin-top: 1.6rem;
@@ -782,6 +807,10 @@ button:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .interest-tags {
+    grid-column: 1 / -1;
+  }
+
   .page-switcher {
     grid-template-columns: 1fr;
   }
@@ -898,6 +927,15 @@ button:focus-visible {
     padding: 4pt 6pt;
     box-shadow: none;
     border: 0.6pt solid #d4d4d0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .interest-tag {
+    box-shadow: none;
+    border: 0.6pt solid #d4d4d0;
+    padding: 2pt 5pt;
+    font-size: 6.8pt;
     break-inside: avoid;
     page-break-inside: avoid;
   }
