@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 318" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="44" height="22" patternUnits="userSpaceOnUse"><path d="m0 0 44 22m0-22L0 22" stroke="#c6c5b9" stroke-width=".55"/></pattern>
+    <pattern id="fins" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#6b6b60" stroke-width="1.6"/></pattern>
+    <g id="pin"><ellipse rx="3" ry="1.5" fill="#e7e7dd" stroke="#56564c"/></g>
+  </defs>
+  <path fill="#e4e3d9" d="M0 0h470v318H0z"/><path fill="url(#grid)" d="M0 0h470v318H0z"/>
+  <!-- Chassis and the mounting points shared by all three planes. -->
+  <path d="m74 223 149 76 130-65-149-76z" fill="#c5c5b9"/>
+  <g stroke="#393a33"><path d="m71 201 138-69 143 72-138 69z" fill="#f7f6ec"/><path d="m71 201 143 72v16L71 217z" fill="#b5b5a9"/><path d="m214 273 138-69v16l-138 69z" fill="#909184"/><path d="m219 275 126-63v5l-126 63z" fill="url(#fins)" stroke="none"/></g>
+  <g stroke="#74766a" stroke-dasharray="3 4"><path d="M88 88v114m121-174v111m126-51v116m-121-56v115"/></g>
+  <!-- Open routing board; tracks emerge from the edge connector. -->
+  <g transform="matrix(1 .5 -1 .5 210 80)" stroke="#41443a"><rect width="133" height="128" fill="#aab18a"/><path d="M0 128h133v7H7z" fill="#767d5e"/><g fill="none" stroke="#f9f9e8" stroke-width="2"><path d="M20 120V83l15-15V48h47m-55 72V87l16-16V56h39m-48 64V90l16-16V63h32m6 21v26h29m-21-26v18h22"/></g><rect x="38" y="24" width="58" height="56" fill="#343730"/><rect x="45" y="31" width="44" height="42" fill="#55594c"/><path d="M51 51h14l8-9h10m-18 9 8 9h10" stroke="#d5e650" stroke-width="3"/><g fill="#d8dcac"><path d="M13 112h30v15H13z"/><path d="M104 20h16v27h-16z"/></g><path d="M18 114v12m6-12v12m6-12v12m6-12v12m73-102h8m-8 6h8m-8 6h8"/></g>
+  <!-- Removable lid, stamped identifier and slotted vents. -->
+  <g stroke="#373931"><path d="m75 86 135-68 141 71-136 68z" fill="#fcfcf4"/><path d="m75 86 140 71v9L75 95z" fill="#d8d8cb"/><path d="m215 157 136-68v9l-136 68z" fill="#abaab0"/></g>
+  <g transform="matrix(1 .5 -1 .5 210 25)"><path d="M9 12h107v100H9z" stroke="#c9c9bd"/><path d="M21 31h45v13H21z" fill="#c8dc3c"/><text x="23" y="40" font-family="monospace" font-size="9" fill="#25261e">KTT / 01</text><path d="M78 52v43m5-43v43m5-43v43m5-43v43m5-43v43" stroke="#73756b" stroke-width="2.2"/></g>
+  <use href="#pin" x="88" y="86"/><use href="#pin" x="210" y="25"/><use href="#pin" x="337" y="89"/><use href="#pin" x="215" y="149"/>
+  <g stroke="#585b4e"><path d="m279 54 28-19h53M279 167l29-15h52m-81 94 28 6h53"/><g fill="#33362c"><circle cx="279" cy="54" r="2"/><circle cx="279" cy="167" r="2"/><circle cx="279" cy="246" r="2"/></g></g>
+  <g fill="#35382f" font-family="monospace" font-size="12"><text x="366" y="39">01 POLICY</text><text x="366" y="156">02 ROUTE</text><text x="366" y="256">03 MODEL</text></g>
+</svg>

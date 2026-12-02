@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assets/field-notes.css" media="screen">
   <script>
     (function () {
       try {
@@ -36,7 +37,7 @@
   <header class="topbar" role="banner">
     <div class="topbar__inner">
       <a class="brand" href="./index.html" aria-label="{{NAME}}">
-        <span class="brand__mark" aria-hidden="true">DL</span>
+        <svg class="brand__stamp" width="29" height="31" viewBox="0 0 29 31" fill="none" aria-hidden="true"><path d="m2 9 12.5-7L27 9v13l-12.5 7L2 22Z M2 9l12.5 7L27 9 M14.5 16v13" stroke="currentColor" stroke-width="2"/><path d="m8 12.5 12.5-7" stroke="currentColor" stroke-width="2"/></svg>
         <span class="brand__handle">{{HANDLE}}</span>
       </a>
 
@@ -44,6 +45,7 @@
         <a class="nav__link {{NAV_ABOUT_ACTIVE}}" href="./index.html">About</a>
         <a class="nav__link {{NAV_SHORT_ACTIVE}}" href="./short.html">Short CV</a>
         <a class="nav__link {{NAV_RESUME_ACTIVE}}" href="./resume.html">Full CV</a>
+        <a {{CONTACT_LINK_STATE}} href="./contact.html">Contact</a>
       </nav>
 
       <div class="controls">
@@ -70,7 +72,7 @@
         <img class="hero__avatar" src="{{AVATAR_URL}}" alt="{{NAME}}" width="96" height="96">
         <div class="hero__identity">
           <div class="hero__eyebrow mono">{{PAGE_EYEBROW}}</div>
-          <h1 id="hero-name" class="hero__name">{{NAME}}</h1>
+          <h1 id="hero-name" class="hero__name">{{HEADING}}</h1>
           <p class="hero__role">{{ROLE}}</p>
           <p class="hero__location mono">{{LOCATION}}</p>
         </div>
@@ -82,6 +84,7 @@
         {{HERO_LINKS}}
       </div>
 
+      {{FIGURE}}
       {{HIGHLIGHTS_SECTION}}
     </section>
 
@@ -102,6 +105,8 @@
         <span>Updated {{UPDATED}}</span>
         <span aria-hidden="true">·</span>
         <a href="{{RAW_MD_HREF}}">Markdown source</a>
+        <span aria-hidden="true">·</span>
+        <a href="./contact.html">Contact</a>
       </div>
       <div class="footer__note">
         Content stored in Markdown · Zero-framework static build
@@ -110,5 +115,6 @@
   </footer>
 
   <script src="./app.js" defer></script>
+  <script src="./assets/pageviews.js" defer></script>
 </body>
 </html>

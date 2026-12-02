@@ -110,6 +110,7 @@ LinkedIn profile or LinkedIn PDF export:
 | Nov 2026 | DEV Community | *Yabanin Core: an open-source gateway with own keys and budgets for AI agents* | [Article](https://dev.to/ktt/yabanin-core-an-open-source-gateway-with-own-keys-and-budgets-for-ai-agents-4jdb) |
 | Oct 2026 | LinkedIn Pulse | *What Does It Cost an AI Agent to Finish the Job?* (430+ reactions) | [Article](https://www.linkedin.com/pulse/what-does-cost-ai-agent-finish-job-dmitry-lakhvich-iikqf) |
 | 2026 | WB Tech (YouTube) | *AI for a Mid-Sized Company — M2 Case Study (in Russian)* | [Video](https://www.youtube.com/watch?v=sQf-9p31NV0) |
+| May 2025 | Spark Meetup, Moscow | *Spark and Trino: when to use them together and when not to* | [Programme](https://networkly.app/event/spark-meetup-29-05-2025_5063) |
 | 2019 | Northeast Scala Symposium | *Apache Spark Streaming: The Easy Path to Data Lake* | [Video](https://www.youtube.com/watch?v=OJiJcs3a4-s) |
 
 ---
@@ -128,11 +129,11 @@ LinkedIn profile or LinkedIn PDF export:
 *Profiles: [ORCID 0000-0002-2267-4204](https://orcid.org/0000-0002-2267-4204) · [IEEE Xplore](https://ieeexplore.ieee.org/author/466715830149381) · [DBLP](https://dblp.org/pid/196/0810)*
 
 1. **Sukhobokov A.A., Gapanyuk Y.E., Vetoshkin A.A., Mironova A.R., Nikolskiy D.R., Morozevich M.A., Klyukin N.A., Afanasev R.A., Lakhvich D.S.** — *Universal Data Model as a Way to Build Multi-Paradigm Data Lakes*. *2024 9th International Conference on Big Data Analytics (ICBDA)*, IEEE, Tokyo, Japan, Mar 2024, pp. 203–211. DOI: `10.1109/ICBDA61153.2024.10607189` ([IEEE Xplore](https://ieeexplore.ieee.org/document/10607189/))
-2. **Sukhobokov A.A., Sukhobokov A.V., Lakhvich D.S., Tikhonov I.V.** — *Problems and prospects of creating APS for multinational companies*. Software Products and Systems, 2016, Vol. 29, No. 4, pp. 5–14. ([PDF](http://www.swsys.ru/files/2016-4/_5-14.pdf))
-3. **Sukhobokov A., Baklikov V., Lakhvich D., Sukhobokov A., Tikhonov I.** — *An Approach to Improvement of Master's and PhD's Studies in Data Processing and Management Systems*. In: *Handbook of Research on Engineering Education in a Global Context* (2 Volumes), ISBN-13: 9781522533955.
-4. **Lakhvich D.** — *Supply Chains and Transfer Prices Optimization Using Apache Hadoop Infrastructure and IBM ILOG CPLEX Solver*. Cloud of Science, 2015, Vol. 2, No. 3, pp. 430–436. ([PDF](https://cloudofscience.ru/sites/default/files/pdf/CoS_2_430.pdf))
-5. **Sukhobokov A.A., Lakhvich D.S.** — *Impact tools BigData on the development of scientific disciplines related to the simulation*. Science and Education (BMSTU), 2015.
-6. **Lakhvich D.** — *Using CAPTCHA in a Massive Free Association Experiment on the Internet*. AIST (Supplement), 2014, pp. 167–171. ([DBLP](https://dblp.org/pid/196/0810))
+2. **Sukhobokov A.A., Sukhobokov A.V., Lakhvich D.S., Tikhonov I.V.** — *Problems and prospects of creating APS for multinational companies*. Software Products and Systems, 2016, Vol. 29, No. 4, pp. 5–14. [DOI](https://doi.org/10.15827/0236-235X.116.005-014)
+3. **Sukhobokov A., Baklikov V., Lakhvich D., Sukhobokov A., Tikhonov I.** — [An Approach to Improvement of Master's and PhD Studies in Data Processing and Management Systems](https://doi.org/10.4018/978-1-5225-3395-5.ch013). In: *Handbook of Research on Engineering Education in a Global Context*, pp. 138–153.
+4. **Lakhvich D.** — *Supply Chains and Transfer Prices Optimization Using Apache Hadoop Infrastructure and IBM ILOG CPLEX Solver*. Cloud of Science, 2015, Vol. 2, No. 3, pp. 430–436.
+5. **Sukhobokov A., Lakhvich D.** — [The Big Data Tools Impact on Development of Simulation-Concerned Academic Disciplines](https://doi.org/10.7463/0315.0761354). *Science and Education of the Bauman MSTU*.
+6. **Lakhvich D.** — [Using CAPTCHA in a Massive Free Association Experiment on the Internet](https://ceur-ws.org/Vol-1197/paper25.pdf). AIST (Supplement), 2014, pp. 167–171.
 
 ---
 

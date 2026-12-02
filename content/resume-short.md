@@ -66,7 +66,7 @@ Hands-on engineering leader and systems architect with **15+ years** building da
 ## Speaking, Publications & Community
 
 - **Speaker:** AI Tinkerers Tokyo (Nov 2026), WB Tech (2026), Northeast Scala Symposium (2019).
-- **Author:** *What Does It Cost an AI Agent to Finish the Job?* (LinkedIn Pulse, 430+ reactions), DEV.to, plus **6 peer-reviewed academic publications**, incl. *[Universal Data Model as a Way to Build Multi-Paradigm Data Lakes](https://ieeexplore.ieee.org/document/10607189/)* (IEEE ICBDA 2024, Tokyo) and Big Data / Hadoop optimization ([ORCID](https://orcid.org/0000-0002-2267-4204)).
+- **Writing & research:** Author of [a guide to per-agent budgets](https://dev.to/ktt/yabanin-core-an-open-source-gateway-with-own-keys-and-budgets-for-ai-agents-4jdb); co-author of [Universal Data Model as a Way to Build Multi-Paradigm Data Lakes](https://doi.org/10.1109/ICBDA61153.2024.10607189) (IEEE ICBDA 2024).
 - **Teaching & Community:** Tutor at **BMSTU** (Big Data / Hadoop, 2015–present); founder/organizer of **[@hadoopusers](https://t.me/hadoopusers)** Data Engineers community (5,100+ members).
 
 ## Education & Languages

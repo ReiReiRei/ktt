@@ -4,7 +4,8 @@
 
 Personal landing page, 1-page short resume, and full CV — with **100% of content stored in Markdown** (`content/`), automatically built into a clean, print-to-PDF-ready static website via GitHub Actions and GitHub Pages.
 
-- **Live site:** <https://reireirei.github.io/ktt/>
+- **Live site:** <https://ktt.dev/> · <https://dmitrylakhvich.com/> · [GitHub Pages mirror](https://reireirei.github.io/ktt/)
+- **Contact:** [content/contact.md](content/contact.md) · **Editorial references:** [PROFILE-SOURCES.md](PROFILE-SOURCES.md)
 
 ## Markdown Content (Single Source of Truth)
 
@@ -25,6 +26,12 @@ All bio text, links, metrics, and resume sections live in plain English `.md` fi
 3. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs `node scripts/build.mjs` (zero npm dependencies) and deploys the updated site to GitHub Pages automatically.
 
 ## Local Preview & PDF Export
+
+The two production domains send anonymous `$pageview` events to PostHog US via
+`assets/pageviews.js`. The project token is public by design. The origin CSP
+must include `connect-src 'self' https://us.i.posthog.com`; no change to
+`script-src` is needed. Local previews, PDF builds and GitHub Pages are excluded.
+No cookies, session replay or click tracking; DNT and GPC suppress the request.
 
 Requires only Node.js (no `npm install` needed):
 

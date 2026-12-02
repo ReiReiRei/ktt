@@ -24,6 +24,11 @@ const PDF_DIR = path.join(ROOT, 'pdf');
 const OUT_DIR = path.join(ROOT, '_site');
 
 const PAGES = {
+  contact: {
+    md: 'content/contact.md',
+    out: 'contact.html',
+    eyebrow: '03 // Contact',
+  },
   about: {
     md: 'content/about.md',
     out: 'index.html',
@@ -441,6 +446,7 @@ export function renderPageHtml(rawFile, { page = 'resume', eyebrow = '', pdfHref
   const interestTags =
     meta.interests && meta.interests.length > 0
       ? `<div class="interest-tags" aria-label="Zones of interest">
+        <span class="interest-legend mono">Areas of interest</span>
         ${meta.interests
           .map(
             (tag) =>
@@ -496,6 +502,7 @@ export function renderPageHtml(rawFile, { page = 'resume', eyebrow = '', pdfHref
     DESCRIPTION: escapeHtml(meta.description || meta.headline || ''),
     ROBOTS_META: robotsMeta,
     NAME: escapeHtml(meta.name || 'Dmitry Lakhvich'),
+    HEADING: escapeHtml(meta.heading || meta.name || 'Dmitry Lakhvich'),
     HANDLE: escapeHtml(meta.handle || '@ktt'),
     ROLE: escapeHtml(meta.role || ''),
     HEADLINE: escapeHtml(meta.headline || ''),
@@ -506,12 +513,19 @@ export function renderPageHtml(rawFile, { page = 'resume', eyebrow = '', pdfHref
     NAV_ABOUT_ACTIVE: page === 'about' ? 'is-active' : '',
     NAV_SHORT_ACTIVE: page === 'short' ? 'is-active' : '',
     NAV_RESUME_ACTIVE: page === 'resume' ? 'is-active' : '',
+    CONTACT_LINK_STATE: page === 'contact' ? 'class="nav__link is-active" aria-current="page"' : 'class="nav__link"',
     RAW_MD_HREF: rawMdHref || '#',
     PRINT_BUTTON: printButton,
     HERO_LINKS: heroLinks,
+    FIGURE: page === 'about' ? `<figure class="portrait-plate">
+      <img src="${escapeHtml(avatarPath)}" width="940" height="1254" alt="Portrait of ${escapeHtml(meta.name)}">
+      <figcaption><span>Personal profile</span> ${escapeHtml(meta.handle)}</figcaption>
+    </figure>` : '',
     HIGHLIGHTS_SECTION: highlightsSection,
     TOC_SECTION: tocSection,
-    BODY_HTML: bodyHtml,
+    BODY_HTML: page === 'about' ? bodyHtml.split(/(?=^<h2 )/m).map((part) =>
+      part.startsWith('<h2 ') ? `<section class="entry">${part}</section>` : part
+    ).join('\n') : bodyHtml,
     PAGE_SWITCHER: pageSwitcher,
   };
 

@@ -2,12 +2,12 @@
 lang: en
 page: about
 title: "Dmitry Lakhvich — Data & AI Platforms"
-description: "I build data and AI platforms that have to pay for themselves. Making AI useful, profitable, and under your control."
+description: "Dmitry Lakhvich on building data platforms at M2, designing tools for coding agents, and teaching distributed data processing at Bauman MSTU."
 name: "Dmitry Lakhvich"
 handle: "@ktt"
-role: "Head of Data Platform · Product & Engineering at YABANIN"
-headline: "Making AI useful, profitable, and under your control."
-location: "Data & AI Infrastructure · Banking · Telecom · E-Commerce · Proptech"
+role: "Head of Data Platform at M2 · Product & Engineering at YABANIN"
+headline: "I build the systems behind data teams, and teach people how they work."
+location: "Data engineering · Self-hosted AI · Distributed systems"
 updated: "2026-12"
 avatar: "assets/avatar.jpg"
 links:
@@ -35,48 +35,41 @@ interests:
 
 # Dmitry Lakhvich
 
-I build data and AI platforms that have to pay for themselves.
+My route into AI was through data engineering.
 
-Over **15+ years** I have led data engineering, high-load distributed systems, and platform initiatives across **banking, telecom, e-commerce, and proptech** — from systems architecture to team leadership and cross-business negotiation. Today my focus is practical: how mid-size and growth companies turn AI from an open-ended experiment into a working operation with clear ownership, strict data boundaries, and positive ROI.
+I studied rocket science and computer science at Bauman Moscow State Technical University. I went on to build warehouses, data lakes and streaming pipelines in banking, telecom, e-commerce and proptech. Today I lead the data platform at M2. Alongside that work, I write open-source tools for coding agents and teach distributed data processing.
 
-> **Own your AI** — even if you rely on hosted models today.
+## Engineering decisions
 
-## What I Am Building Now
+### When a cheaper GPU is the wrong choice
 
-### YABANIN — Product & Engineering
-*Self-hosted AI infrastructure & agentic engineering workflows · [yabanin.ai](https://yabanin.ai/)*
+At M2 I had to decide whether to run our internal language model on discounted capacity that could be interrupted. Once colleagues were using it for documents and support requests, predictable availability mattered more than the lower daily rate. I chose a dedicated A100, and we accounted for usage by team rather than splitting the bill evenly. I discuss the trade-offs in my [WB Tech talk](https://www.youtube.com/watch?v=sQf-9p31NV0) (in Russian).
 
-- **[Yabanin Core](https://github.com/yabaninai/yabanin-core)** *(Go · Apache-2.0)* — A self-hosted AI inference gateway sitting between coding agents, apps, and model providers. Treats each agent as a first-class identity with **deny-by-default fail-closed budgets**, delegated child keys (bounded TTL, budget headroom, and MCP grant intersection), model allow-lists, deterministic/ML routing (`X-Yabanin-Decision`), exact & semantic caching, and task/PR cost attribution via `X-Yabanin-Task` and Git commit trailers.
-- **[RAIDER](https://github.com/yabaninai/raider)** *(Scala 3 · ZIO 2 · MIT)* — Composable coding-agent workflows that inspect repositories, modify code, run verification checks, and coordinate reviews locally or in CI.
+### What did it cost an agent to finish a task?
 
-### M2 — Head of Data Platform
-*Proptech ecosystem (~600 employees)*
+A provider invoice tells me which model ran, but not which change in a repository it paid for. In [Yabanin Core](https://github.com/yabaninai/yabanin-core) I link model requests and Git commits with a task identifier. That lets me trace a change back to its inference costs. [My walkthrough](https://dev.to/ktt/yabanin-core-an-open-source-gateway-with-own-keys-and-budgets-for-ai-agents-4jdb) explains the keys and budgets; this [gateway drawing](./assets/routing-plate.svg) shows the request path.
 
-- Led Data Platform development and built M2's internal self-hosted AI platform (`Open WebUI`, `LiteLLM`, `llama.cpp`, `Gemma 3 27B`, dedicated A100 GPU on Yandex Cloud) with per-team token accounting and 24/7 production availability.
-- Reached **195 organic users** (~1/3 of employees) without mandatory rollout and delivered **Marsik** (HelpDesk routing pilot across 5,000+ messages: **~95% classification accuracy**, **−33% L1 routine work** on Electronic Registration, **−38% median queue wait time** across all topics).
+I also work on [RAIDER](https://github.com/yabaninai/raider), where I use Scala workflows to separate an agent's proposed code change from the tests and review that decide whether to keep it.
 
 ## Selected Talks & Writing
 
 - **Nov 2026 · AI Tinkerers Tokyo** — *[Putting a gateway between coding agents and models: allow-lists, budgets and an audit trail](https://tokyo.aitinkerers.org/talks/rsvp_TENzzCFk_JU)* (live-code demo at Cybozu, Nihonbashi)
 - **Nov 2026 · DEV Community** — *[Yabanin Core: an open-source gateway with own keys and budgets for AI agents](https://dev.to/ktt/yabanin-core-an-open-source-gateway-with-own-keys-and-budgets-for-ai-agents-4jdb)*
-- **Oct 2026 · LinkedIn Pulse** — *[What Does It Cost an AI Agent to Finish the Job?](https://www.linkedin.com/pulse/what-does-cost-ai-agent-finish-job-dmitry-lakhvich-iikqf)* (430+ reactions)
+- **Oct 2026 · LinkedIn Pulse** — *[What Does It Cost an AI Agent to Finish the Job?](https://www.linkedin.com/pulse/what-does-cost-ai-agent-finish-job-dmitry-lakhvich-iikqf)*
 - **2026 · WB Tech (YouTube)** — *[AI for a Mid-Sized Company — M2 Case Study (in Russian)](https://www.youtube.com/watch?v=sQf-9p31NV0)*
-- **2019 · Northeast Scala Symposium** — *[Apache Spark Streaming: The Easy Path to Data Lake](https://www.youtube.com/watch?v=OJiJcs3a4-s)*
+- **May 2025 · Spark Meetup** — [Spark and Trino: when to use them together and when not to](https://networkly.app/event/spark-meetup-29-05-2025_5063) (event programme, in Russian).
+- **Northeast Scala Symposium** — [My Spark Streaming talk](https://www.youtube.com/watch?v=OJiJcs3a4-s) and [my Scala data lake project](https://github.com/ReiReiRei/spark_easy_datalake).
+- **DataGym · ETL Meetup** — [Data lakes in practice](https://www.youtube.com/watch?v=gYHMZNWb1jI) (recording, in Russian).
 
-## Community & Teaching
+## Research & teaching
 
-- **Bauman Moscow State Technical University (BMSTU)** — Tutor since 2015, teaching students modern Big Data stacks and distributed processing (Apache Hadoop ecosystem). Background in rocket science and computer science (Postgraduate Diploma, 2023).
-- **[@hadoopusers](https://t.me/hadoopusers)** — Founder & organizer of the Data Engineers community on Telegram (5,100+ members).
+I have taught Big Data and distributed processing at Bauman MSTU since 2015. With colleagues, I wrote a [book chapter on master's and doctoral education in data processing](https://doi.org/10.4018/978-1-5225-3395-5.ch013). Two papers show a different side of my work:
 
-## Let's Talk About
+- **2014 · AIST** — In [Using CAPTCHA in a Massive Free Association Experiment on the Internet](https://ceur-ws.org/Vol-1197/paper25.pdf), I explored how to collect word associations on the web.
+- **2024 · IEEE ICBDA** — I co-authored [Universal Data Model as a Way to Build Multi-Paradigm Data Lakes](https://doi.org/10.1109/ICBDA61153.2024.10607189). My [full CV](./resume.html) includes the bibliography.
 
-- **AI-SDLC & multi-agent engineering** — running parallel coding agents safely with real engineering hygiene, budgets, and audit trails.
-- **AI unit economics (tokenomics)** — connecting infrastructure bills, team consumption, and measurable business outcomes.
-- **Self-hosted & on-prem LLM infrastructure** — keeping control of data boundaries without losing model flexibility.
-- **Data platforms at scale** — warehouses, lakehouses, high-load pipelines, and turning platform teams into business leverage.
+## Community projects
 
-Currently studying **Japanese** and exploring how engineering teams run many coding agents in parallel in production.
+Outside my platform work, I founded the [Data Engineers community](https://t.me/hadoopusers) and run [Data jobs feed](https://t.me/datajobschannel), a separate Telegram channel covering roles in data engineering, analytics and ML.
 
-<!--
-Optional direct contact: add your email or Telegram handle to the frontmatter `links:` list above.
--->
+I'm also studying Japanese. To compare engineering notes or invite me to speak, [get in touch](./contact.html).
